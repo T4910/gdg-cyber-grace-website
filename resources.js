@@ -8,16 +8,19 @@ const slides = document.querySelectorAll(".slide");
 const totalSlides = slides.length;
 const arrowLeft = document.getElementById("arrowLeft");
 const arrowRight = document.getElementById("arrowRight");
-const slideCounter = document.getElementById("slideCounter");
 const dotsContainer = document.getElementById("slideDots");
 let isTransitioning = false;
+
+// Slide labels for dot tooltips
+const slideLabels = ["Home", "Foundations", "Choose Path", "YouTube", "Resources", "About"];
 
 // Build dots
 for (let i = 0; i < totalSlides; i++) {
   const dot = document.createElement("button");
   dot.className = "slide-dot" + (i === 0 ? " active" : "");
   dot.setAttribute("data-slide", i);
-  dot.setAttribute("aria-label", "Go to slide " + (i + 1));
+  dot.setAttribute("data-label", slideLabels[i]);
+  dot.setAttribute("aria-label", "Go to slide: " + slideLabels[i]);
   dot.addEventListener("click", () => goToSlide(i));
   dotsContainer.appendChild(dot);
 }
@@ -71,17 +74,9 @@ function updateUI() {
   arrowLeft.disabled = currentSlide === 0;
   arrowRight.disabled = currentSlide === totalSlides - 1;
 
-  // Counter
-  slideCounter.textContent = (currentSlide + 1) + " / " + totalSlides;
-
   // Dots
   dotsContainer.querySelectorAll(".slide-dot").forEach((dot, i) => {
     dot.classList.toggle("active", i === currentSlide);
-  });
-
-  // Nav links
-  document.querySelectorAll(".nav-links a[data-slide]").forEach(a => {
-    a.classList.toggle("active", parseInt(a.dataset.slide) === currentSlide);
   });
 }
 
@@ -93,17 +88,6 @@ arrowRight.addEventListener("click", nextSlide);
 document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); nextSlide(); }
   if (e.key === "ArrowLeft" || e.key === "ArrowUp")   { e.preventDefault(); prevSlide(); }
-});
-
-// Nav link clicks
-document.querySelectorAll(".nav-links a[data-slide]").forEach(a => {
-  a.addEventListener("click", (e) => {
-    e.preventDefault();
-    goToSlide(parseInt(a.dataset.slide));
-    // Close mobile menu
-    document.getElementById("hamburger").classList.remove("open");
-    document.getElementById("navLinks").classList.remove("open");
-  });
 });
 
 // Initial state
@@ -275,10 +259,4 @@ document.addEventListener("click", function (e) {
   title.classList.toggle("open");
   const content = title.nextElementSibling;
   content.classList.toggle("open");
-});
-
-// ---------- Mobile Menu ----------
-document.getElementById("hamburger").addEventListener("click", function () {
-  this.classList.toggle("open");
-  document.getElementById("navLinks").classList.toggle("open");
 });

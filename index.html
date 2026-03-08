@@ -11,31 +11,16 @@
 </head>
 <body>
 
-<!-- ===== NAVBAR ===== -->
-<header class="navbar" id="navbar">
-  <div class="navbar-inner">
-    <a href="#" class="nav-brand" onclick="goToSlide(0);return false;">
-      <span class="gdg-dots">
-        <span class="dot dot-blue"></span>
-        <span class="dot dot-red"></span>
-        <span class="dot dot-yellow"></span>
-        <span class="dot dot-green"></span>
-      </span>
-      GDG LMU <span class="accent">Cyber Track</span>
-    </a>
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="nav-links" id="navLinks">
-      <a href="#" data-slide="0">Home</a>
-      <a href="#" data-slide="1">Foundations</a>
-      <a href="#" data-slide="2">Choose Path</a>
-      <a href="#" data-slide="3">YouTube</a>
-      <a href="#" data-slide="4">Resources</a>
-      <a href="#" data-slide="5">About</a>
-    </nav>
-  </div>
-</header>
+<!-- ===== BRAND WATERMARK ===== -->
+<a href="#" class="brand-watermark" id="brandWatermark" onclick="goToSlide(0);return false;" aria-label="Go to home slide">
+  <span class="gdg-dots">
+    <span class="dot dot-blue"></span>
+    <span class="dot dot-red"></span>
+    <span class="dot dot-yellow"></span>
+    <span class="dot dot-green"></span>
+  </span>
+  <span class="brand-label">GDG LMU</span>
+</a>
 
 <!-- ===== SLIDE ARROWS ===== -->
 <button class="slide-arrow arrow-left" id="arrowLeft" aria-label="Previous slide">‹</button>
@@ -166,11 +151,7 @@
 
 </main>
 
-<!-- ===== PROGRESS DOTS ===== -->
 <div class="slide-dots" id="slideDots"></div>
-
-<!-- ===== SLIDE COUNTER ===== -->
-<div class="slide-counter" id="slideCounter">1 / 6</div>
 
 <script src="resources.js"></script>
 </body>
