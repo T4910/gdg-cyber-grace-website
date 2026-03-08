@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GDG LMU Cyber Track — Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="nav-brand" onclick="goToSlide(0);return false;">
+      <span class="gdg-dots">
+        <span class="dot dot-blue"></span>
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+      </span>
+      GDG LMU <span class="accent">Cyber Track</span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#" data-slide="0">Home</a>
+      <a href="#" data-slide="1">Foundations</a>
+      <a href="#" data-slide="2">Choose Path</a>
+      <a href="#" data-slide="3">YouTube</a>
+      <a href="#" data-slide="4">Resources</a>
+      <a href="#" data-slide="5">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== SLIDE ARROWS ===== -->
+<button class="slide-arrow arrow-left" id="arrowLeft" aria-label="Previous slide">‹</button>
+<button class="slide-arrow arrow-right" id="arrowRight" aria-label="Next slide">›</button>
+
+<!-- ===== SLIDE CONTAINER ===== -->
+<main class="slideshow" id="slideshow">
+
+  <!-- SLIDE 0: HERO -->
+  <section class="slide active" data-slide="0">
+    <div class="slide-scroll">
+      <div class="hero-inner">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <p class="hero-tag">GDG LMU — Cyber Track</p>
+          <h1>Your Cybersecurity<br><span class="gradient-text">Roadmap</span></h1>
+          <p class="hero-sub">A curated, step-by-step guide to help you break into cybersecurity — from absolute beginner to specialized practitioner.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://medium.com/@abigailainyang/getting-started-in-cybersecurity-5f6863c0c3e9?source=social.tw" target="_blank" rel="noopener noreferrer">
+              Read the Getting Started Guide →
+            </a>
+            <button class="btn btn-outline" onclick="goToSlide(1)">Explore the Roadmap →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 1: FOUNDATIONS -->
+  <section class="slide" data-slide="1">
+    <div class="slide-scroll">
+      <div class="slide-content">
+        <div class="section-header">
+          <span class="section-number">01</span>
+          <h2>Foundations</h2>
+          <p class="section-desc">Build your base. These beginner-friendly platforms cover Linux, networking, and security fundamentals.</p>
+        </div>
+        <div class="card-grid" id="foundationsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: CHOOSE YOUR PATH -->
+  <section class="slide" data-slide="2">
+    <div class="slide-scroll">
+      <div class="slide-content">
+        <div class="section-header">
+          <span class="section-number">02</span>
+          <h2>Choose Your Path</h2>
+          <p class="section-desc">Cybersecurity splits into two broad disciplines. Pick the one that excites you — or explore both.</p>
+        </div>
+        <div class="path-fork">
+          <button class="path-card path-red active" id="btnRedTeam" onclick="showPath('red')">
+            <div class="path-icon">⚔️</div>
+            <h3>Offensive / Red Team</h3>
+            <p>Penetration testing, exploits, OSINT, bug bounties, and ethical hacking.</p>
+          </button>
+          <button class="path-card path-blue" id="btnBlueTeam" onclick="showPath('blue')">
+            <div class="path-icon">🛡️</div>
+            <h3>Defensive / Blue Team</h3>
+            <p>SOC analysis, incident response, threat hunting, forensics, and SIEM.</p>
+          </button>
+        </div>
+        <div id="redteamSection" class="path-content">
+          <div class="card-grid" id="redteamGrid"></div>
+        </div>
+        <div id="blueteamSection" class="path-content" style="display:none;">
+          <div class="card-grid" id="blueteamGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: YOUTUBE -->
+  <section class="slide" data-slide="3">
+    <div class="slide-scroll">
+      <div class="slide-content">
+        <div class="section-header">
+          <span class="section-number">03</span>
+          <h2>Learn From YouTube</h2>
+          <p class="section-desc">Curated channels covering everything from networking basics to advanced exploit development.</p>
+        </div>
+        <div class="yt-grid" id="youtubeGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: RESOURCES -->
+  <section class="slide" data-slide="4">
+    <div class="slide-scroll">
+      <div class="slide-content">
+        <div class="section-header">
+          <span class="section-number">04</span>
+          <h2>Additional Resources</h2>
+          <p class="section-desc">Guides, drive folders, and hands-on practice platforms to level up.</p>
+        </div>
+        <div class="card-grid" id="resourcesGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: ABOUT -->
+  <section class="slide" data-slide="5">
+    <div class="slide-scroll">
+      <div class="slide-content slide-center">
+        <div class="about-card">
+          <h2>A Note From Grace</h2>
+          <p>
+            Hey Future Cyber Gurus. My name is <strong>Grace Smith</strong> and I'm delighted to be a part of the start of your cybersecurity journey!
+          </p>
+          <p>
+            I've tried to put together a few things that might be of help to you and I hope they actually help. Please keep in touch with your cybersecurity mentors and don't forget to hold yourself accountable.
+          </p>
+          <p class="good-luck">Good luck! 🚀</p>
+        </div>
+        <footer class="site-footer">
+          <div class="footer-dots">
+            <span class="dot dot-blue"></span>
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <p>GDG LMU Cyber Track &copy; 2026</p>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== PROGRESS DOTS ===== -->
+<div class="slide-dots" id="slideDots"></div>
+
+<!-- ===== SLIDE COUNTER ===== -->
+<div class="slide-counter" id="slideCounter">1 / 6</div>
+
+<script src="resources.js"></script>
+</body>
+</html>
